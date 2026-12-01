@@ -1,0 +1,45 @@
+{
+  "name": "telecom-portal",
+  "version": "0.0.0",
+  "scripts": {
+    "start": "ng serve shell",
+    "build": "ng build shell",
+    "generate:env": "node scripts/generate-env.js",
+    "build:shell": "npm run generate:env && ng build shell",
+    "build:dashboard": "npm run generate:env && ng build dashboard",
+    "build:billing": "npm run generate:env && ng build billing",
+    "build:pricing": "npm run generate:env && ng build pricing",
+    "build:settings": "npm run generate:env && ng build settings",
+    "build:libs": "ng build auth && ng build broadcast",
+    "build:all": "npm run build:libs && npm run build:shell && npm run build:dashboard && npm run build:billing && npm run build:pricing && npm run build:settings"
+  },
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "dependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "@supabase/supabase-js": "^2.112.3",
+    "@tailwindcss/postcss": "^4.3.3",
+    "es-module-shims": "^2.8.0",
+    "postcss": "^8.5.26",
+    "rxjs": "~7.8.0",
+    "tailwindcss": "^4.3.3",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular-architects/native-federation": "^22.1.1",
+    "@angular/build": "^22.0.7",
+    "@angular/cli": "^22.0.7",
+    "@angular/compiler-cli": "^22.0.0",
+    "@softarc/native-federation-orchestrator": "^4.6.0",
+    "jsdom": "^28.0.0",
+    "ng-packagr": "^22.1.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^4.0.8"
+  }
+}

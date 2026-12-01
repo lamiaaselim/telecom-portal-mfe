@@ -1,0 +1,212 @@
+<div class="min-h-screen bg-slate-50">
+  <main class="w-full max-w-full overflow-hidden">
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
+      <!-- Total Paid -->
+      <div class="cursor-pointer bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 bg-emerald-50 rounded-lg flex items-center justify-center">
+            <svg
+              class="w-5 h-5 text-emerald-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500">Total Paid</p>
+            <p class="text-lg font-semibold text-slate-900 truncate">
+              ${{ totalPaid().toLocaleString() }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending -->
+      <div class="cursor-pointer bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 bg-amber-50 rounded-lg flex items-center justify-center">
+            <svg
+              class="w-5 h-5 text-amber-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500">Pending</p>
+            <p class="text-lg font-semibold text-slate-900 truncate">
+              ${{ totalPending().toLocaleString() }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overdue -->
+      <div class="cursor-pointer bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 bg-red-50 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"
+              />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500">Overdue</p>
+            <p class="text-lg font-semibold text-slate-900 truncate">
+              ${{ totalOverdue().toLocaleString() }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Invoices -->
+    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <!-- Header & Filters -->
+      <div class="p-4 sm:p-6 border-b border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h2 class="text-lg font-semibold text-slate-900">Invoices</h2>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              (click)="setFilter('all')"
+              [class.bg-slate-900]="filterStatus() === 'all'"
+              [class.text-white]="filterStatus() === 'all'"
+              [class.text-slate-600]="filterStatus() !== 'all'"
+              [class.hover:bg-slate-100]="filterStatus() !== 'all'"
+              class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer"
+            >
+              All
+            </button>
+
+            <button
+              (click)="setFilter('paid')"
+              [class.bg-emerald-600]="filterStatus() === 'paid'"
+              [class.text-white]="filterStatus() === 'paid'"
+              [class.text-slate-600]="filterStatus() !== 'paid'"
+              [class.hover:bg-slate-100]="filterStatus() !== 'paid'"
+              class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer"
+            >
+              Paid
+            </button>
+
+            <button
+              (click)="setFilter('pending')"
+              [class.bg-amber-600]="filterStatus() === 'pending'"
+              [class.text-white]="filterStatus() === 'pending'"
+              [class.text-slate-600]="filterStatus() !== 'pending'"
+              [class.hover:bg-slate-100]="filterStatus() !== 'pending'"
+              class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer"
+            >
+              Pending
+            </button>
+
+            <button
+              (click)="setFilter('overdue')"
+              [class.bg-red-600]="filterStatus() === 'overdue'"
+              [class.text-white]="filterStatus() === 'overdue'"
+              [class.text-slate-600]="filterStatus() !== 'overdue'"
+              [class.hover:bg-slate-100]="filterStatus() !== 'overdue'"
+              class="px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer"
+            >
+              Overdue
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="w-full overflow-x-auto">
+        <table class="w-full min-w-[700px]">
+          <thead>
+            <tr
+              class="text-left text-xs font-medium text-slate-500 uppercase border-b border-slate-200"
+            >
+              <th class="px-4 sm:px-6 py-3 whitespace-nowrap">Invoice #</th>
+              <th class="px-4 sm:px-6 py-3 whitespace-nowrap">Date</th>
+              <th class="px-4 sm:px-6 py-3 whitespace-nowrap">Due Date</th>
+              <th class="px-4 sm:px-6 py-3 whitespace-nowrap">Amount</th>
+              <th class="px-4 sm:px-6 py-3 whitespace-nowrap">Status</th>
+            </tr>
+          </thead>
+
+          <tbody class="text-sm">
+            @if (isLoading()) {
+              <tr>
+                <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+                  <div class="flex items-center justify-center gap-2">
+                    <div
+                      class="animate-spin rounded-full h-5 w-5 border-b-2 border-slate-900"
+                    ></div>
+                    Loading invoices...
+                  </div>
+                </td>
+              </tr>
+            } @else if (filteredInvoices().length === 0) {
+              <tr>
+                <td colspan="5" class="px-6 py-12 text-center text-slate-500">No invoices found</td>
+              </tr>
+            } @else {
+              @for (invoice of filteredInvoices(); track invoice.id) {
+                <tr class="border-t border-slate-100 hover:bg-slate-50 transition-colors">
+                  <td class="px-4 sm:px-6 py-4 font-medium text-slate-900 whitespace-nowrap">
+                    {{ invoice.invoice_number }}
+                  </td>
+
+                  <td class="px-4 sm:px-6 py-4 text-slate-600 whitespace-nowrap">
+                    {{ invoice.created_at | date: 'mediumDate' }}
+                  </td>
+
+                  <td class="px-4 sm:px-6 py-4 text-slate-600 whitespace-nowrap">
+                    {{ invoice.due_date | date: 'mediumDate' }}
+                  </td>
+
+                  <td class="px-4 sm:px-6 py-4 font-semibold text-slate-900 whitespace-nowrap">
+                    ${{ invoice.amount.toLocaleString() }}
+                  </td>
+
+                  <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
+                    <span
+                      class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium"
+                      [class]="getStatusClass(invoice.status)"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full"
+                        [class]="getStatusDot(invoice.status)"
+                      ></span>
+
+                      {{ invoice.status | titlecase }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>

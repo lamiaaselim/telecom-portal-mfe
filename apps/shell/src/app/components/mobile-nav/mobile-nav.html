@@ -1,0 +1,44 @@
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom)]">
+  <div
+    class="h-[68px] mb-2 rounded-2xl border border-slate-200/70 bg-white/30 backdrop-blur-3xl shadow-[0_8px_30px_rgba(15,23,42,0.10)]"
+  >
+    <div class="flex h-full w-full">
+      @for (item of menu; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="text-slate-900"
+          [routerLinkActiveOptions]="{
+            exact: item.route === '/dashboard',
+          }"
+          class="relative w-full h-full flex flex-col items-center justify-center gap-1 text-slate-400 transition-all duration-200 active:scale-95"
+        >
+          <!-- Icon container -->
+          <div
+            routerLinkActive="bg-slate-100"
+            [routerLinkActiveOptions]="{
+              exact: item.route === '/dashboard',
+            }"
+            class="flex items-center justify-center w-9 h-8 rounded-xl transition-all duration-200"
+          >
+            <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                [attr.d]="getIconPath(item.icon)"
+              />
+            </svg>
+          </div>
+
+          <!-- Label -->
+          <span
+            routerLinkActive="font-semibold text-slate-900"
+            class="text-[10px] leading-none font-medium whitespace-nowrap"
+          >
+            {{ item.label }}
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</nav>

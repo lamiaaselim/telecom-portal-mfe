@@ -1,0 +1,75 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "paths": {
+      "@telecom-portal/auth": ["./libs/auth/src/public-api.ts"],
+      "@telecom-portal/broadcast": ["./libs/broadcast/src/public-api.ts"]
+    },
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/shell/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/shell/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/dashboard/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/dashboard/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/billing/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/billing/tsconfig.spec.json"
+    },
+    {
+      "path": "./libs/auth/tsconfig.lib.json"
+    },
+    {
+      "path": "./libs/auth/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/pricing/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/pricing/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/settings/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/settings/tsconfig.spec.json"
+    },
+    {
+      "path": "./libs/broadcast/tsconfig.lib.json"
+    },
+    {
+      "path": "./libs/broadcast/tsconfig.spec.json"
+    }
+  ]
+}

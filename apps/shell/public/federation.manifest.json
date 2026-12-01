@@ -1,0 +1,6 @@
+{
+  "dashboard": "https://telecom-portal-dashboard.vercel.app/remoteEntry.json",
+  "billing": "https://telecom-portal-billing.vercel.app/remoteEntry.json",
+  "pricing": "https://telecom-portal-pricing.vercel.app/remoteEntry.json",
+  "settings": "https://telecom-portal-settings.vercel.app/remoteEntry.json"
+}

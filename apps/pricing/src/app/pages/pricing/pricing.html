@@ -1,0 +1,389 @@
+<div class="min-h-screen bg-slate-50">
+  <main class="max-w-4xl mx-auto px-4">
+    <!-- Page Header -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900 rounded-full mb-3">
+        <span class="relative flex h-1.5 w-1.5">
+          <span
+            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+          ></span>
+          <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
+        </span>
+        <span class="text-[10px] font-medium text-white">Plans & Pricing</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Choose Your Plan</h1>
+      <p class="text-slate-500 mt-2 max-w-md mx-auto text-xs sm:text-sm">
+        Scale your IoT fleet with flexible pricing. Upgrade, downgrade, or cancel anytime.
+      </p>
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="flex items-center justify-center py-12">
+        <div class="text-center">
+          <div
+            class="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900 mx-auto mb-3"
+          ></div>
+          <p class="text-sm text-slate-500">Loading plans...</p>
+        </div>
+      </div>
+    }
+
+    <!-- Error State -->
+    @if (error()) {
+      <div
+        class="max-w-md mx-auto mb-6 bg-red-50 border border-red-200 rounded-lg p-3 flex items-start gap-2"
+      >
+        <svg
+          class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <div class="flex-1">
+          <p class="text-xs text-red-700">{{ error() }}</p>
+          <button (click)="loadData()" class="text-xs font-medium text-red-700 underline mt-1">
+            Try again
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Success Message -->
+    @if (successMessage()) {
+      <div
+        class="max-w-md mx-auto mb-6 bg-emerald-50 border border-emerald-200 rounded-lg p-3 flex items-start gap-2 animate-fade-in"
+      >
+        <svg
+          class="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <p class="text-xs text-emerald-700">{{ successMessage() }}</p>
+      </div>
+    }
+
+    <!-- Plans Grid -->
+    @if (!isLoading() && plans().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        @for (plan of plans(); track plan.id) {
+          <div
+            class="group relative bg-white rounded-xl transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex flex-col"
+            [class.ring-2]="isCurrentPlan(plan.id) || isPopular(plan)"
+            [class.ring-slate-900]="isCurrentPlan(plan.id) || isPopular(plan)"
+            [class.shadow-md]="isCurrentPlan(plan.id) || isPopular(plan)"
+            [class.border]="!isCurrentPlan(plan.id) && !isPopular(plan)"
+            [class.border-slate-200]="!isCurrentPlan(plan.id) && !isPopular(plan)"
+          >
+            <!-- Popular Badge -->
+            @if (isPopular(plan)) {
+              <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10">
+                <span
+                  class="px-3 py-1 bg-slate-900 text-white text-[10px] font-semibold rounded-full shadow-md flex items-center gap-1"
+                >
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34-4.8-2.52-4.8 2.52.92-5.34L4.24 7.64l5.36-.78L12 2z"
+                    />
+                  </svg>
+                  Popular
+                </span>
+              </div>
+            }
+
+            <!-- Current Plan Indicator -->
+            @if (isCurrentPlan(plan.id)) {
+              <div class="absolute top-3 right-3 z-10">
+                <span
+                  class="inline-flex items-center gap-1 px-2 py-1 bg-green-700 text-white text-[10px] font-medium rounded-full"
+                >
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Current
+                </span>
+              </div>
+            }
+
+            <div class="p-4 flex flex-col flex-1">
+              <!-- Plan Icon & Name -->
+              <div class="flex items-center gap-2 mb-4">
+                <div
+                  class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform"
+                >
+                  @if (plan.name === 'Starter') {
+                    <svg
+                      class="w-4 h-4 text-slate-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 10V3L4 14h7v7l9-11h-7z"
+                      />
+                    </svg>
+                  } @else if (plan.name === 'Enterprise') {
+                    <svg
+                      class="w-4 h-4 text-slate-900"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                      />
+                    </svg>
+                  } @else {
+                    <svg
+                      class="w-4 h-4 text-slate-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 18.657A8 8 0 016.343 7.343m11.314 0A8 8 0 016.343 17.657M15 9a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  }
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">{{ plan.name }}</h3>
+              </div>
+
+              <!-- Price -->
+              <div class="mb-4">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-2xl font-bold text-slate-900">${{ plan.price }}</span>
+                  <span class="text-slate-500 text-xs">/mo</span>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-0.5">Billed monthly</p>
+              </div>
+
+              <!-- Features -->
+              <ul class="space-y-1.5 mb-4 flex-1">
+                @for (feature of plan.features; track feature) {
+                  <li class="flex items-start gap-2">
+                    <span
+                      class="w-4 h-4 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                    >
+                      <svg
+                        class="w-2.5 h-2.5 text-emerald-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2.5"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                    </span>
+                    <span class="text-xs text-slate-600">{{ feature }}</span>
+                  </li>
+                }
+              </ul>
+
+              <!-- Action Button -->
+              <button
+                (click)="selectPlan(plan)"
+                [disabled]="isUpdating() || isCurrentPlan(plan.id)"
+                class="cursor-pointer w-full px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5"
+                [class.bg-slate-900]="isCurrentPlan(plan.id) || isPopular(plan)"
+                [class.text-white]="isCurrentPlan(plan.id) || isPopular(plan)"
+                [class.cursor-default]="isCurrentPlan(plan.id)"
+                [class.border]="!isCurrentPlan(plan.id) && !isPopular(plan)"
+                [class.border-slate-200]="!isCurrentPlan(plan.id) && !isPopular(plan)"
+                [class.text-slate-900]="!isCurrentPlan(plan.id) && !isPopular(plan)"
+                [class.hover:border-slate-300]="!isCurrentPlan(plan.id) && !isUpdating()"
+                [class.hover:bg-slate-50]="!isCurrentPlan(plan.id) && !isUpdating()"
+                [class.opacity-50]="isUpdating()"
+                [class.cursor-not-allowed]="isUpdating()"
+              >
+                @if (isUpdating()) {
+                  <svg class="animate-spin w-3 h-3" fill="none" viewBox="0 0 24 24">
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    ></path>
+                  </svg>
+                  Updating...
+                } @else if (isCurrentPlan(plan.id)) {
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Current Plan
+                } @else if (plan.price > (currentPlanId() ? getCurrentPlanPrice() : 0)) {
+                  Upgrade
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                    />
+                  </svg>
+                } @else {
+                  Downgrade
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"
+                    />
+                  </svg>
+                }
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading() && plans().length === 0) {
+      <div class="text-center py-12">
+        <svg
+          class="w-12 h-12 text-slate-300 mx-auto mb-3"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+          />
+        </svg>
+        <p class="text-sm text-slate-500">No plans available at the moment.</p>
+      </div>
+    }
+
+    <!-- Trust Badges -->
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500">
+      <span class="flex items-center gap-1.5">
+        <svg
+          class="w-3.5 h-3.5 text-emerald-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        14-day free trial
+      </span>
+      <span class="flex items-center gap-1.5">
+        <svg
+          class="w-3.5 h-3.5 text-emerald-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        No credit card required
+      </span>
+      <span class="flex items-center gap-1.5">
+        <svg
+          class="w-3.5 h-3.5 text-emerald-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        Cancel anytime
+      </span>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="max-w-xl mx-auto mt-10 border-t border-slate-200 pt-8 mb-8">
+      <h2 class="text-lg font-bold text-slate-900 text-center mb-5">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <div class="bg-white rounded-lg p-4 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-900">Can I change plans anytime?</p>
+          <p class="text-xs text-slate-500 mt-1">
+            Yes, you can upgrade or downgrade your plan at any time. Changes take effect
+            immediately.
+          </p>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-900">
+            What happens when I reach my SIM limit?
+          </p>
+          <p class="text-xs text-slate-500 mt-1">
+            You'll be notified when approaching your limit and can upgrade to a higher plan at any
+            time.
+          </p>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-900">Is there a free trial?</p>
+          <p class="text-xs text-slate-500 mt-1">
+            We offer a 14-day free trial on the Starter plan. No credit card required.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
